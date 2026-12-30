@@ -1,0 +1,96 @@
+active Assets/Scenes/MainMenu.unity dirty False playing False
+=== MainMenu
+Main Camera <Camera> <AudioListener> <UniversalAdditionalCameraData>
+EventSystem <EventSystem> <InputSystemUIInputModule>
+MenuManager <MainMenu> <IconPickerDialog>
+Canvas a(0.00, 0.00)-(0.00, 0.00) p(617.00, 375.00) s(3159.04, 1920.00) <Canvas ScreenSpaceOverlay so0> <CanvasScaler ScaleWithScreenSize (1080.00, 1920.00) m0 Expand> <GraphicRaycaster>
+  Background a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <Image PaperTile #FFFFFFFF Tiled ppu1>
+  Content a(0.50, 0.50)-(0.50, 0.50) p(0.00, 0.00) s(1080.00, 1920.00)
+    Logo a(0.50, 0.50)-(0.50, 0.50) p(0.00, 750.00) s(400.00, 176.00) <Image Logo #FFFFFFFF Simple ppu1>
+    GameTitle a(0.50, 0.50)-(0.50, 0.50) p(0.00, 585.00) s(1000.00, 130.00) <TextMeshProUGUI 'Dots and Figures' 104 #3A4252FF LiberationSans SDF Bold>
+    PlayersCard a(0.50, 0.50)-(0.50, 0.50) p(0.00, 235.00) s(960.00, 500.00) <Image Rounded #CFC5AEFF Sliced ppu1>
+      Fill a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(-6.00, -6.00) <Image Rounded #EDE5D2FF Sliced ppu1>
+      Player1IconButton a(0.50, 0.50)-(0.50, 0.50) p(-235.00, 95.00) s(220.00, 220.00) <Image Circle #D64545FF Simple ppu1> <Button>
+        IconImage a(0.50, 0.50)-(0.50, 0.50) p(0.00, 0.00) s(188.00, 188.00) <Image Circle #FFFFFFFF Simple ppu1>
+      Player1NameInput a(0.50, 0.50)-(0.50, 0.50) p(-235.00, -100.00) s(400.00, 104.00) <Image Rounded #FFFFFFFF Sliced ppu1> <TMP_InputField>
+        Underline a(0.00, 0.00)-(1.00, 0.00) p(0.00, 8.00) s(-64.00, 5.00) <Image - #D64545FF Simple ppu1>
+        Text Area a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(-32.00, -16.00) <RectMask2D>
+          Placeholder a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <TextMeshProUGUI 'Player 1' 46 #8D8F94FF LiberationSans SDF Normal>
+          Text a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <TextMeshProUGUI '​' 46 #3A4252FF LiberationSans SDF Normal>
+      Player2IconButton a(0.50, 0.50)-(0.50, 0.50) p(235.00, 95.00) s(220.00, 220.00) <Image Circle #2E9E5BFF Simple ppu1> <Button>
+        IconImage a(0.50, 0.50)-(0.50, 0.50) p(0.00, 0.00) s(188.00, 188.00) <Image Circle #FFFFFFFF Simple ppu1>
+      Player2NameInput a(0.50, 0.50)-(0.50, 0.50) p(235.00, -100.00) s(400.00, 104.00) <Image Rounded #FFFFFFFF Sliced ppu1> <TMP_InputField>
+        Underline a(0.00, 0.00)-(1.00, 0.00) p(0.00, 8.00) s(-64.00, 5.00) <Image - #2E9E5BFF Simple ppu1>
+        Text Area a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(-32.00, -16.00) <RectMask2D>
+          Placeholder a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <TextMeshProUGUI 'Player 2' 46 #8D8F94FF LiberationSans SDF Normal>
+          Text a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <TextMeshProUGUI '​' 46 #3A4252FF LiberationSans SDF Normal>
+      Hint a(0.50, 0.50)-(0.50, 0.50) p(0.00, -203.00) s(900.00, 46.00) <TextMeshProUGUI 'Tap a picture or a name to change it' 32 #6B6F78FF LiberationSans SDF Normal>
+    BoardCard a(0.50, 0.50)-(0.50, 0.50) p(0.00, -235.00) s(960.00, 360.00) <Image Rounded #CFC5AEFF Sliced ppu1>
+      Fill a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(-6.00, -6.00) <Image Rounded #EDE5D2FF Sliced ppu1>
+      Header a(0.50, 0.50)-(0.50, 0.50) p(0.00, 120.00) s(860.00, 60.00) <TextMeshProUGUI 'Board size' 44 #3A4252FF LiberationSans SDF Bold>
+      WidthCaption a(0.50, 0.50)-(0.50, 0.50) p(-335.00, 20.00) s(190.00, 60.00) <TextMeshProUGUI 'Width' 40 #3A4252FF LiberationSans SDF Normal>
+      WidthLabel a(0.50, 0.50)-(0.50, 0.50) p(385.00, 20.00) s(90.00, 70.00) <TextMeshProUGUI '4' 54 #3A4252FF LiberationSans SDF Bold>
+      WidthSlider a(0.50, 0.50)-(0.50, 0.50) p(50.00, 20.00) s(520.00, 100.00) <Image - #FFFFFF00 Simple ppu1> <Slider>
+        Track a(0.00, 0.50)-(1.00, 0.50) p(0.00, 0.00) s(0.00, 16.00) <Image Rounded #CFC5AEFF Sliced ppu3.5>
+        Fill Area a(0.00, 0.50)-(1.00, 0.50) p(0.00, 0.00) s(-64.00, 16.00)
+          Fill a(0.00, 0.00)-(0.25, 1.00) p(0.00, 0.00) s(64.00, 0.00) <Image Rounded #3A4252FF Sliced ppu3.5>
+        Handle Slide Area a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(-64.00, -36.00)
+          Handle a(0.25, 0.00)-(0.25, 1.00) p(0.00, 0.00) s(64.00, 0.00) <Image Circle #3A4252FF Simple ppu1>
+      HeightCaption a(0.50, 0.50)-(0.50, 0.50) p(-335.00, -95.00) s(190.00, 60.00) <TextMeshProUGUI 'Height' 40 #3A4252FF LiberationSans SDF Normal>
+      HeightLabel a(0.50, 0.50)-(0.50, 0.50) p(385.00, -95.00) s(90.00, 70.00) <TextMeshProUGUI '4' 54 #3A4252FF LiberationSans SDF Bold>
+      HeightSlider a(0.50, 0.50)-(0.50, 0.50) p(50.00, -95.00) s(520.00, 100.00) <Image - #FFFFFF00 Simple ppu1> <Slider>
+        Track a(0.00, 0.50)-(1.00, 0.50) p(0.00, 0.00) s(0.00, 16.00) <Image Rounded #CFC5AEFF Sliced ppu3.5>
+        Fill Area a(0.00, 0.50)-(1.00, 0.50) p(0.00, 0.00) s(-64.00, 16.00)
+          Fill a(0.00, 0.00)-(0.25, 1.00) p(0.00, 0.00) s(64.00, 0.00) <Image Rounded #3A4252FF Sliced ppu3.5>
+        Handle Slide Area a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(-64.00, -36.00)
+          Handle a(0.25, 0.00)-(0.25, 1.00) p(0.00, 0.00) s(64.00, 0.00) <Image Circle #3A4252FF Simple ppu1>
+    PlayButton a(0.50, 0.50)-(0.50, 0.50) p(0.00, -545.00) s(960.00, 170.00) <Image Rounded #3A4252FF Sliced ppu1> <Button>
+      Label a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <TextMeshProUGUI 'Play' 68 #F6F1E4FF LiberationSans SDF Bold>
+    QuitButton a(0.50, 0.50)-(0.50, 0.50) p(0.00, -715.00) s(360.00, 120.00) <Image - #FFFFFF00 Simple ppu1> <Button>
+      Label a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <TextMeshProUGUI 'Quit' 46 #6B6F78FF LiberationSans SDF Normal>
+  IconPickerPanel [off] a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <Image - #2126308C Simple ppu1>
+    Dialog a(0.50, 0.50)-(0.50, 0.50) p(0.00, 0.00) s(820.00, 860.00) <Image Rounded #F6F1E4FF Sliced ppu1>
+      DialogTitle a(0.50, 0.50)-(0.50, 0.50) p(0.00, 345.00) s(740.00, 80.00) <TextMeshProUGUI 'Choose a picture' 56 #3A4252FF LiberationSans SDF Bold>
+      Grid a(0.50, 0.50)-(0.50, 0.50) p(0.00, 55.00) s(700.00, 460.00) <GridLayoutGroup>
+      CloseButton a(0.50, 0.50)-(0.50, 0.50) p(0.00, -320.00) s(400.00, 130.00) <Image Rounded #E2D9C4FF Sliced ppu1> <Button>
+        Label a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <TextMeshProUGUI 'Cancel' 44 #3A4252FF LiberationSans SDF Bold>
+=== Game
+Main Camera <Camera> <AudioListener> <UniversalAdditionalCameraData> <NotebookBackground>
+Global Light 2D <Light2D>
+BoardManager <BoardGenerator>
+GameManager <GameManager> <HapticFeedback>
+Canvas a(0.00, 0.00)-(0.00, 0.00) p(617.00, 375.00) s(1234.00, 750.00) <Canvas ScreenSpaceOverlay so0> <CanvasScaler ConstantPixelSize (800.00, 600.00) m0 MatchWidthOrHeight> <GraphicRaycaster>
+  GameOverPanel [off] a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <Image Background #F6F1E4FF Sliced ppu1>
+    ResultText a(0.50, 0.50)-(0.50, 0.50) p(0.00, 107.10) s(800.00, 120.00) <TextMeshProUGUI 'Player 1 wins! 0 points' 64 #FFFFFFFF LiberationSans SDF Normal>
+    SecondPlaceText a(0.50, 0.50)-(0.50, 0.50) p(0.00, 58.60) s(800.00, 60.00) <TextMeshProUGUI 'Player 2 - 0 points' 40 #FFFFFFFF LiberationSans SDF Normal>
+    MenuButton a(0.50, 0.50)-(0.50, 0.50) p(0.00, -167.80) s(400.00, 100.00) <Image UISprite #FFFFFFFF Sliced ppu1> <Button>
+      Text (TMP) a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <TextMeshProUGUI 'Menu' 48 #323232FF LiberationSans SDF Normal>
+    RestartButton a(0.50, 0.50)-(0.50, 0.50) p(0.00, -27.90) s(400.00, 100.00) <Image UISprite #FFFFFFFF Sliced ppu1> <Button>
+      Text (TMP) a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <TextMeshProUGUI 'Restart' 48 #323232FF LiberationSans SDF Normal>
+  ScorePopups a(0.50, 1.00)-(0.50, 1.00) p(0.00, -375.00) s(100.00, 100.00) <ScorePopupUI>
+EventSystem <EventSystem> <InputSystemUIInputModule>
+GameOverManager <GameOverUI>
+BottomHud a(0.00, 0.00)-(0.00, 0.00) p(617.00, 375.00) s(3159.04, 1920.00) <Canvas ScreenSpaceOverlay so-1> <CanvasScaler ScaleWithScreenSize (1080.00, 1920.00) m0 Expand> <GraphicRaycaster> <BottomHud> <BackToMenu>
+  Panel a(0.00, 0.00)-(1.00, 0.00) p(0.00, 0.00) s(0.00, 210.00)
+    Edge a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <Image PanelTop #CFC5AEFF Sliced ppu1>
+    Fill a(0.00, 0.00)-(1.00, 1.00) p(0.00, -1.50) s(0.00, -3.00) <Image PanelTop #EDE5D2FF Sliced ppu1>
+    Content a(0.00, 1.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 210.00)
+      Player1 a(0.00, 0.00)-(0.50, 1.00) p(-25.00, -2.00) s(-130.00, -36.00) <CanvasGroup>
+        Name a(0.00, 1.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 50.00) <TextMeshProUGUI 'Player 1' 36 #3A4252FF LiberationSans SDF Normal>
+        Score a(0.00, 1.00)-(1.00, 1.00) p(0.00, -50.00) s(0.00, 112.00) <TextMeshProUGUI '0' 92 #3A4252FF LiberationSans SDF Bold>
+      Player2 a(0.50, 0.00)-(1.00, 1.00) p(25.00, -2.00) s(-130.00, -36.00) <CanvasGroup>
+        Name a(0.00, 1.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 50.00) <TextMeshProUGUI 'Player 2' 36 #3A4252FF LiberationSans SDF Normal>
+        Score a(0.00, 1.00)-(1.00, 1.00) p(0.00, -50.00) s(0.00, 112.00) <TextMeshProUGUI '0' 92 #3A4252FF LiberationSans SDF Bold>
+      MenuButton a(0.50, 0.50)-(0.50, 0.50) p(0.00, -2.00) s(150.00, 150.00) <Image - #FFFFFF00 Simple ppu1> <Button>
+        Icon a(0.50, 0.50)-(0.50, 0.50) p(0.00, 0.00) s(72.00, 72.00) <Image Home #7C7A72FF Simple ppu1>
+    TurnGlow a(0.00, 1.00)-(0.50, 1.00) p(0.00, 0.00) s(0.00, 10.00) <CanvasGroup>
+      Soft a(0.00, 0.00)-(1.00, 0.00) p(0.00, 0.00) s(0.00, 110.00) <Image TurnGlow #FF0000FF Simple ppu1>
+      Line a(0.00, 0.00)-(1.00, 0.00) p(0.00, -1.00) s(0.00, 7.00) <Image TurnLine #FF0000FF Simple ppu1>
+  LeaveDialog [off] a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <Canvas WorldSpace so10> <GraphicRaycaster> <Image - #2126308C Simple ppu1>
+    Card a(0.50, 0.50)-(0.50, 0.50) p(0.00, 0.00) s(800.00, 430.00) <Image Rounded #F6F1E4FF Sliced ppu1>
+      Title a(0.00, 1.00)-(1.00, 1.00) p(0.00, -50.00) s(-80.00, 80.00) <TextMeshProUGUI 'Leave the game?' 56 #3A4252FF LiberationSans SDF Bold>
+      Message a(0.00, 1.00)-(1.00, 1.00) p(0.00, -138.00) s(-80.00, 60.00) <TextMeshProUGUI 'The current score will be lost.' 38 #6B6F78FF LiberationSans SDF Normal>
+      LeaveButton a(0.50, 0.00)-(0.50, 0.00) p(-180.00, 44.00) s(330.00, 130.00) <Image Rounded #E2D9C4FF Sliced ppu1> <Button>
+        Label a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <TextMeshProUGUI 'Leave' 42 #3A4252FF LiberationSans SDF Bold>
+      StayButton a(0.50, 0.00)-(0.50, 0.00) p(180.00, 44.00) s(330.00, 130.00) <Image Rounded #3A4252FF Sliced ppu1> <Button>
+        Label a(0.00, 0.00)-(1.00, 1.00) p(0.00, 0.00) s(0.00, 0.00) <TextMeshProUGUI 'Stay' 42 #F6F1E4FF LiberationSans SDF Bold>
