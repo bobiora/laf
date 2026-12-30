@@ -65,7 +65,7 @@ After `CommitLine` draws the edge, `FindAllNewClosedShapes(a,b)` traces at most 
 ## Game over
 
 - **INV:** game ends when no legal move remains.
-- Enforced: after each commit, `AnyLegalMoveRemains()` (fast-path re-check of `cachedLegalA/B`, else bounded 8-neighbor scan). If none, `EndGame()` → `GameOverUI.Show(winner/draw)`.
+- Enforced: after each commit, `AnyLegalMoveRemains()` (fast-path re-check of `cachedLegalA/B`, else bounded 8-neighbor scan). If none, `EndGame()` → `ShowGameOver` coroutine (waits for the score coin + `gameOverDelay`) → `GameOverUI.Show`.
 
 ## Shape classification & scoring
 

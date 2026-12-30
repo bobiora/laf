@@ -72,9 +72,10 @@ public static class PlayerIcons
         Player2IconIndex = Mathf.Clamp(Player2IconIndex, 0, n - 1);
     }
 
-    public static Sprite GetPlayer1Icon() => GetIcon(Player1IconIndex);
-    public static Sprite GetPlayer2Icon() => GetIcon(Player2IconIndex);
+    public static Sprite GetPlayer1Icon() { EnsureLoaded(); return GetIcon(Player1IconIndex); }
+    public static Sprite GetPlayer2Icon() { EnsureLoaded(); return GetIcon(Player2IconIndex); }
 
+    // Callers load first: the index itself comes from the saved preferences.
     static Sprite GetIcon(int index)
     {
         EnsureLoaded();

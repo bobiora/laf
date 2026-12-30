@@ -58,7 +58,8 @@ All scripts live in `Assets/Scripts/`. Two singletons/statics matter most:
 **UI / Menu**
 - `MainMenu.cs` — single-screen menu: player pictures and name fields, Width/Height sliders, "Play" → loads Game. Its scene object also holds `IconPickerDialog`.
 - `BottomHud.cs` — bottom in-game panel (root of `Prefabs/BottomHud.prefab`, own scaled canvas, sorting order −1): player 1 left, Menu and "?" center, player 2 right. Active side is bright with a glow above it (slides on turn change, one pulse per move, "breathes" after 6 s idle); the other side is dimmed. `ReservedPixels` tells `CameraFitter` how much space to keep clear.
-- `GameOverUI.cs` — end panel with winner/draw text, Restart, Menu buttons.
+- `GameOverUI.cs` — end screen (root of `Prefabs/GameOver.prefab`, own scaled canvas, sorting order 10): card with the winner's picture (both on a draw), results, "Play again" / "Menu". Buttons work only after the pop-in.
+- `FireworksUI.cs` — fireworks behind that card; a single-mesh UI graphic, because a ParticleSystem is not visible on an overlay canvas. Bursts avoid the card.
 - `BackToMenu.cs` — Menu button on `BottomHud.prefab` → MainMenu scene; asks for confirmation (`LeaveDialog`) once a line has been drawn.
 - `ScorePopupUI.cs` / `ScorePopup.cs` — "+N" number spawned at the closed shape's center (`GameManager.ShapeWorldCenter`, projected to the overlay canvas); one same-frame popup per move (two faces fold into one +total). Drawn as a white coin: `ScorePopup.prefab` children Shadow / Coin / Rim (Images, sprites in `Assets/Sprites/ScorePopup/`) + Text; the root is resized to fit the digits, the rim takes the player color.
 - `Config/ScorePopupConfig.cs` — ScriptableObject (`Resources/ScorePopupConfig.asset`) holding the popup's pivot/offset, speed, durations, rise distance, start/end scale, easing curves and coin look (padding, min diameter, face/rim/text/shadow colors). Its inspector (`Editor/ScorePopupConfigEditor.cs`) has a Play-Mode "Play test popup" button.
@@ -75,7 +76,7 @@ All scripts live in `Assets/Scripts/`. Two singletons/statics matter most:
 **Font:** Orbitron (`Assets/Fonts/Orbitron/`, OFL), also the TMP default. ASCII only, falls back to LiberationSans (Cyrillic names). In the SDF asset the digit 0 is mapped to the "O" glyph, because Orbitron's slashed zero looks like an icon; redo this if the asset is regenerated.
 
 **Scenes:** `Assets/Scenes/MainMenu.unity`, `Game.unity`.
-**Prefabs:** `Assets/Prefabs/` — `Point.prefab` (SpriteRenderer + Circle Collider 2D + `PointClick`), `Line.prefab` (LineRenderer), `IconCell.prefab` (icon-picker cell), `BottomHud.prefab` (in-game panel + leave dialog), `TutorialUI.prefab`, `RuleHints.prefab`, `RulesDialog.prefab`.
+**Prefabs:** `Assets/Prefabs/` — `Point.prefab` (SpriteRenderer + Circle Collider 2D + `PointClick`), `Line.prefab` (LineRenderer), `IconCell.prefab` (icon-picker cell), `BottomHud.prefab` (in-game panel + leave dialog), `GameOver.prefab`, `TutorialUI.prefab`, `RuleHints.prefab`, `RulesDialog.prefab`.
 
 ## 3. Core Mechanics
 
@@ -151,7 +152,8 @@ The UI calls the acute triangle "Big triangle" and the right one "Small triangle
 Points go to the current player (`scores[]`, exposed as `player1Score`/`player2Score`).
 `SwitchPlayer` toggles `currentPlayerIndex` **only if no shape was closed** — closing a shape
 means the same player goes again. After every commit, `AnyLegalMoveRemains` scans all pairs; if
-none are legal, `EndGame` shows `GameOverUI` with the winner (or draw).
+none are legal, `EndGame` blocks input at once, waits for the "+N" coin to finish plus `gameOverDelay`
+(0.9 s, so the last closed shape is seen), then shows `GameOverUI` with the winner (or draw).
 
 ### Screen fit (`CameraFitter`)
 The dots are world-space; the UI is a separate Screen-Space Overlay canvas. So the lever for

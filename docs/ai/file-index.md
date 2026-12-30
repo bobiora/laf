@@ -14,7 +14,7 @@ Main navigation table for agents. Paths relative to repo root.
 | `GameSettings.cs` | Static board dimensions carried menu→game | `BoardWidth`, `BoardHeight` | `MainMenu` (write), `BoardGenerator` (read) | — |
 | `HapticFeedback.cs` | Android vibration: line buzz / shape buzz | `Instance`, `VibrateLineConnected`, `VibrateShapeCreated`, `Vibrate` | Auto-added by `GameManager.Awake`; called in `CommitLine` | Assume non-Android has a vibrator (it no-ops) |
 | `BottomHud.cs` | Bottom in-game panel: names, scores, turn glow, inactive-side dimming | `Update`, `ApplySafeArea`, `ReservedPixels` | Root of `BottomHud.prefab` in Game scene | Rewrite TMP every frame; hardcode player colors |
-| `GameOverUI.cs` | End panel: winner/draw text, Restart, Menu | `Show`, `OnMenuClicked`, `OnRestartClicked` | `GameManager.EndGame` | — |
+| `GameOverUI.cs` | End screen (`GameOver.prefab`): winner/draw card, Play again, Menu, fireworks (`FireworksUI.cs`) | `Show` | `GameManager.ShowGameOver` | — |
 | `BackToMenu.cs` | In-game Menu button → MainMenu, confirms mid-match | `RequestMenu`, `CancelMenu`, `GoToMenu` | Button onClick in `BottomHud.prefab` | — |
 | `MainMenu.cs` | One-screen menu: pictures, names, board size, Play | `OnStartGameClicked`, `OnQuitClicked`, `SaveName`, `RefreshIconSlots` | MainMenu scene | Load Game scene without writing GameSettings |
 | `IconPickerDialog.cs` | Reusable modal grid of selectable icons | `Open`, `Close`, `BuildGrid`, `SpawnCell` | `MainMenu` | Build UI procedurally without the cell prefab |

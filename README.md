@@ -58,6 +58,7 @@ Assets/
 │   ├── MainMenu.cs        # Main menu UI
 │   ├── TurnUI.cs          # Turn and score display
 │   ├── GameOverUI.cs      # Game over screen
+│   ├── FireworksUI.cs     # Fireworks on the game over screen
 │   ├── PointClick.cs      # Dot click handling
 │   ├── BackToMenu.cs      # Return to menu
 │   └── GameSettings.cs    # Board size settings

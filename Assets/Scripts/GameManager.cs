@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -56,6 +57,12 @@ public class GameManager : MonoBehaviour
 
     public GameOverUI gameOverUI;
     public bool isGameOver = false;
+
+    [Tooltip("Pause between the end of the last score coin and the game-over screen, so the " +
+             "last closed shape can be seen.")]
+    [SerializeField, Min(0f)] private float gameOverDelay = 0.9f;
+    // Safety cap: a very slow popup config must not hold back the end screen forever.
+    private const float MaxPopupWaitSeconds = 4f;
 
     // Enable verbose console logs for the "any legal moves left?" check and face
     // diagnostics. OPT-IN (default false for shipping). When on, logging is kept O(1)
@@ -808,22 +815,28 @@ public class GameManager : MonoBehaviour
         Debug.Log("EndGame() called");
         isGameOver = true;
 
-        // Clear any pending/visible score popup so no number lingers over the end panel.
-        if (scorePopup != null) scorePopup.HideImmediately();
-
         if (gameOverUI == null)
         {
             Debug.LogError("GameManager.gameOverUI is not assigned! Drag the GameOverUI object into the gameOverUI field in the inspector.");
             return;
         }
 
-        // Pass both places (winner + 2nd) so the panel can show who lost and their score.
-        if (scores[0] > scores[1])
-            gameOverUI.Show(1, players[0].Color, scores[0], 2, players[1].Color, scores[1], false);
-        else if (scores[1] > scores[0])
-            gameOverUI.Show(2, players[1].Color, scores[1], 1, players[0].Color, scores[0], false);
-        else
-            gameOverUI.Show(0, Color.white, scores[0], 0, Color.white, scores[1], true);
+        StartCoroutine(ShowGameOver());
+    }
+
+    // Lets the last move play out before the end screen covers the board: first the "+N" coin
+    // finishes, then the board stays visible for a moment so the closed shape can be seen.
+    IEnumerator ShowGameOver()
+    {
+        float waited = 0f;
+        while (scorePopup != null && scorePopup.IsAnimating && waited < MaxPopupWaitSeconds)
+        {
+            waited += Time.deltaTime;
+            yield return null;
+        }
+        yield return new WaitForSeconds(gameOverDelay);
+
+        gameOverUI.Show(players[0], scores[0], players[1], scores[1]);
     }
 
     void DrawLine(PointClick a, PointClick b, Color c)

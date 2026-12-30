@@ -42,7 +42,10 @@ public class ScorePopupUI : MonoBehaviour
     // The config actually in use (assigned, Resources, or built-in defaults).
     public ScorePopupConfig Config => ResolveConfig();
 
-    // Live instances, so HideImmediately() can clear them all on game over / scene unload.
+    // True while any number is still animating. The game-over screen waits for this.
+    public bool IsAnimating => active.Count > 0;
+
+    // Live instances, so HideImmediately() can clear them all when this UI is disabled.
     private readonly List<ScorePopup> active = new List<ScorePopup>();
 
     // Same-move combining: a single line can close two figures, each firing its own Show()
@@ -151,7 +154,7 @@ public class ScorePopupUI : MonoBehaviour
         }
     }
 
-    // Destroy every live number. Called on game over so nothing lingers over the end panel.
+    // Destroy every live number.
     public void HideImmediately()
     {
         for (int i = active.Count - 1; i >= 0; i--)

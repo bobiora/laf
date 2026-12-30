@@ -123,8 +123,8 @@
       "id": "GameOverUI",
       "type": "class",
       "path": "Assets/Scripts/GameOverUI.cs",
-      "role": "End panel with winner/draw text, Restart, Menu.",
-      "keyMethods": ["Show", "OnMenuClicked", "OnRestartClicked"]
+      "role": "End screen (GameOver.prefab) with result card, Play again, Menu; fireworks by FireworksUI.",
+      "keyMethods": ["Show"]
     },
     {
       "id": "BackToMenu",
@@ -314,7 +314,8 @@
     { "path": "Assets/Scripts/GameSettings.cs", "summary": "Static board dimensions.", "symbols": ["GameSettings", "BoardWidth", "BoardHeight"] },
     { "path": "Assets/Scripts/HapticFeedback.cs", "summary": "Android vibration feedback.", "symbols": ["HapticFeedback", "VibrateLineConnected", "VibrateShapeCreated"] },
     { "path": "Assets/Scripts/BottomHud.cs", "summary": "Bottom in-game panel: names, scores, turn glow; reserves board space.", "symbols": ["BottomHud", "ReservedPixels", "ApplySafeArea"] },
-    { "path": "Assets/Scripts/GameOverUI.cs", "summary": "End panel.", "symbols": ["GameOverUI", "Show"] },
+    { "path": "Assets/Scripts/GameOverUI.cs", "summary": "End screen (GameOver.prefab): result card, Play again, Menu.", "symbols": ["GameOverUI", "Show"] },
+    { "path": "Assets/Scripts/FireworksUI.cs", "summary": "Fireworks behind the end-screen card (single-mesh UI graphic).", "symbols": ["FireworksUI", "Play"] },
     { "path": "Assets/Scripts/BackToMenu.cs", "summary": "Back button to MainMenu.", "symbols": ["BackToMenu", "GoToMenu"] },
     { "path": "Assets/Scripts/MainMenu.cs", "summary": "Menu sliders/panel/icons/start.", "symbols": ["MainMenu", "OnStartGameClicked"] },
     { "path": "Assets/Scripts/IconPickerDialog.cs", "summary": "Modal icon grid.", "symbols": ["IconPickerDialog", "Open"] },
