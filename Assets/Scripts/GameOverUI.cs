@@ -10,6 +10,7 @@ public class GameOverUI : MonoBehaviour
     [SerializeField] private TMP_Text secondPlaceText;
     public Button menuButton;
     public Button restartButton;
+    [SerializeField] private Color drawTextColor = new Color(0.227f, 0.259f, 0.322f);
 
     void Start()
     {
@@ -37,7 +38,7 @@ public class GameOverUI : MonoBehaviour
             if (draw)
             {
                 resultText.text = $"Draw! {winnerScore} : {winnerScore}";
-                resultText.color = Color.white;
+                resultText.color = drawTextColor;
             }
             else
             {

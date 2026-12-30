@@ -39,7 +39,7 @@ public static class PlayerIcons
         if (AvailableIcons == null) AvailableIcons = new Sprite[0];
     }
 
-    // Call at scene start (see MainMenu.Start / TurnUI.Start).
+    // Call at scene start (see MainMenu.Start / IconPickerDialog).
     public static void LoadPreferences()
     {
         Player1IconIndex = SaveSystem.Current.LoadInt(Key1, 0);

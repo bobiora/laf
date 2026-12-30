@@ -35,7 +35,7 @@ InputController ── reads pointer, calls GameManager only (GetPointAtScreenPo
 
 PointClick ── passive; only GameManager/InputController call SetSelected/SetHighlighted.
 
-TurnUI / GameOverUI / BackToMenu / MainMenu / IconPickerDialog ── UI; read GameManager + statics.
+BottomHud / GameOverUI / BackToMenu / MainMenu / IconPickerDialog ── UI; read GameManager + statics.
 ```
 
 ### Who may call whom (rules)
@@ -58,9 +58,9 @@ TurnUI / GameOverUI / BackToMenu / MainMenu / IconPickerDialog ── UI; read G
 | `ShapeRecognizer.cs` | orders + simplifies a face boundary, runs priority list of shape defs → ShapeType + points/name |
 | `GameSettings.cs` | static BoardWidth/BoardHeight (menu → Game scene) |
 | `HapticFeedback.cs` | Android vibration (line buzz / shape buzz); singleton, auto-added |
-| `TurnUI.cs` | in-game score + turn indicator + icons; updates on change |
+| `BottomHud.cs` | bottom panel: names, scores, turn glow; reserves board space |
 | `GameOverUI.cs` | end panel: winner/draw text, Restart, Menu |
-| `BackToMenu.cs` | in-game back button → MainMenu |
+| `BackToMenu.cs` | in-game Menu button → MainMenu, with confirmation |
 | `MainMenu.cs` | width/height sliders, settings panel, icon-picker wiring, Start → Game |
 | `IconPickerDialog.cs` | reusable modal grid of selectable icons |
 | `PlayerIcons.cs` | static icon registry: loads Resources/Icons, persists choices, fallback circle |

@@ -36,7 +36,7 @@ Format: **NEVER / ALWAYS / WHY.** Each cites code.
 ## Turns & UI
 
 - **ALWAYS** switch player only when no shape was closed (`CommitLine` calls `SwitchPlayer` iff `!gotShape`). **WHY:** closing a shape grants another turn.
-- **PITFALL:** `TurnUI.Update` **hardcodes** the score labels `"Red:"` / `"Green:"`. If player colors change (inspector `player1Color`/`player2Color`), update `TurnUI` too — the labels won't follow automatically.
+- Player colors live only in `GameManager` (`player1Color`/`player2Color`); `BottomHud` and everything else read them, never hardcode.
 
 ## Camera / board
 

@@ -9,8 +9,8 @@ public class GameManager : MonoBehaviour
 
     // Per-player colors are configured in the inspector and fed into the IPlayer
     // instances constructed in Awake.
-    [SerializeField] private Color player1Color = Color.red;
-    [SerializeField] private Color player2Color = Color.green;
+    [SerializeField] private Color player1Color = new Color(0.839f, 0.271f, 0.271f);
+    [SerializeField] private Color player2Color = new Color(0.180f, 0.620f, 0.357f);
 
     // Editor-tunable scoring (points + display names per shape type). Assign a
     // ShapeScoringConfig asset here to tune balance without editing code. If left empty
@@ -31,10 +31,15 @@ public class GameManager : MonoBehaviour
     private IPlayer CurrentPlayer => players[currentPlayerIndex];
     private Color CurrentColor => CurrentPlayer.Color;
 
-    // Backward-compatible public API used by TurnUI (thin delegates over the arrays).
+    // Read-only match state for the UI (BottomHud), thin delegates over the arrays.
     public int currentPlayer => currentPlayerIndex + 1; // 1 or 2
     public int player1Score => scores[0];
     public int player2Score => scores[1];
+    public int MoveCount => edges.Count; // committed lines so far
+
+    // Per-player UI data; id is 1 or 2.
+    public string GetPlayerName(int id) => players[id - 1].DisplayName;
+    public Color GetPlayerColor(int id) => players[id - 1].Color;
 
     public GameOverUI gameOverUI;
     public bool isGameOver = false;
@@ -110,13 +115,6 @@ public class GameManager : MonoBehaviour
         // its millisecond durations editable in the inspector.
         if (HapticFeedback.Instance == null && GetComponent<HapticFeedback>() == null)
             gameObject.AddComponent<HapticFeedback>();
-
-        // Subtle per-turn background tint (faint red on P1, faint green on P2). Attached to
-        // the Main Camera so it tints the clear color behind the world-space grid rather than
-        // overlaying the board. Auto-added so no scene wiring is required.
-        Camera mainCam = Camera.main;
-        if (mainCam != null && mainCam.GetComponent<TurnBackground>() == null)
-            mainCam.gameObject.AddComponent<TurnBackground>();
     }
 
     void Start()

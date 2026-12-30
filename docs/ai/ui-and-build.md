@@ -12,15 +12,15 @@ Scenes are loaded **by name**, so both must be in Build Settings' scene list.
 ## Canvases & UI
 
 - The dots are **world-space** objects rendered by the Main Camera. The UI (score/turn/menu, game-over panel) lives on a **separate Screen-Space Overlay Canvas** drawn on top. This is why `CameraFitter` moves the *camera*, not the canvas, to fit the board.
-- The in-game Canvas is Constant-Pixel-Size, so UI occupies a fixed pixel band → `CameraFitter` reserves margins in **screen pixels** (top 200, bottom 150, sides 40) converted to world units.
+- The in-game Canvas is Constant-Pixel-Size; `BottomHud` has its own scaled canvas. `CameraFitter` reserves `BottomHud.ReservedPixels` at the bottom, 60 px top, 40 px sides.
 
 ### UI scripts
 
-- `TurnUI` — score + turn text + player icons; updates only on change. **Labels hardcode "Red:"/"Green:".**
+- `BottomHud` — names, scores, Menu button, turn glow; own canvas scaled to 1080×1920 (Expand).
 - `GameOverUI` — winner/draw panel; `Show(winner, color, score, draw)`; Restart reloads active scene, Menu loads MainMenu. `GameManager.gameOverUI` **must be assigned** in the inspector.
 - `MainMenu` — width/height sliders (3–10), settings panel, icon-picker buttons, Start.
 - `IconPickerDialog` — modal grid built from `Assets/Prefabs/IconCell.prefab`; icons from `PlayerIcons.AvailableIcons`.
-- `BackToMenu` — `GoToMenu()` on a button.
+- `BackToMenu` — `RequestMenu()` opens the leave dialog mid-match, otherwise loads MainMenu.
 
 ## Prefabs
 
@@ -58,4 +58,4 @@ Dots always render above lines.
 - `InputController`, `HapticFeedback`, `CameraFitter` are auto-added at runtime — do **not** require them in the scene.
 - To edit haptic durations in the inspector, add `HapticFeedback` to the `GameManager` GameObject in `Game.unity`.
 - `GameManager.gameOverUI` and `GameManager.linePrefab` must be assigned in `Game.unity`.
-- `TurnUI` icon Image slots and `MainMenu` slider/panel/icon references are inspector-wired.
+- `MainMenu` slider/panel/icon references are inspector-wired.

@@ -10,14 +10,14 @@ using UnityEngine;
 ///   * ONE cell is baked into a small repeating Texture2D (wrapMode = Repeat). The line is
 ///     centered on the tile wrap (half the stroke on each opposite edge), so integer UVs land
 ///     on line intersections.
-///   * A world-space quad is stretched to cover the camera (like TurnBackground.FitToCamera),
+///   * A world-space quad is stretched to cover the camera,
 ///     and its UVs are computed from WORLD corners every fit:  uv = (worldXY - Origin) / spacing.
 ///     Origin is the center of dot (0,0) and spacing is the dot spacing (both from
 ///     BoardGenerator), so one UV unit == one grid cell regardless of camera zoom/position.
 ///     This keeps the ruling locked to the dots at every board size (3-7) and after every
 ///     CameraFitter change (resolution / orientation / safe area).
 ///
-/// Drawn at sortingOrder -20, behind TurnBackground (-10), claimed fills (-1), lines (0),
+/// Drawn at sortingOrder -20, behind claimed fills (-1), lines (0),
 /// preview (5) and dots (10). Generated entirely in code — no PNGs, no Shader Graph, no art.
 ///
 /// Auto-added at runtime by BoardGenerator (no manual scene wiring required); add it to the
@@ -42,7 +42,7 @@ public class NotebookBackground : MonoBehaviour
     [Tooltip("Faint red used for the margin line.")]
     [SerializeField] private Color marginColor = new Color(0.85f, 0.36f, 0.36f, 0.5f);
 
-    // Draw behind TurnBackground (-10), fills (-1), lines (0), preview (5), dots (10).
+    // Draw behind fills (-1), lines (0), preview (5), dots (10).
     private const int PaperSortingOrder = -20;
     private const int MarginSortingOrder = -19;
     // One-cell tile resolution. Small is fine: it just repeats.

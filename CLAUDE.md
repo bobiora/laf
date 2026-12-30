@@ -56,16 +56,16 @@ All scripts live in `Assets/Scripts/`. Two singletons/statics matter most:
 
 **UI / Menu**
 - `MainMenu.cs` — Width/Height sliders, settings panel, icon-picker wiring, "Start" → loads Game.
-- `TurnUI.cs` — in-game score + turn indicator + player icons (updates every frame).
+- `BottomHud.cs` — bottom in-game panel (root of `Prefabs/BottomHud.prefab`, own scaled canvas, sorting order −1): player 1 left, Menu center, player 2 right. Active side is bright with a glow above it (slides on turn change, one pulse per move, "breathes" after 6 s idle); the other side is dimmed. `ReservedPixels` tells `CameraFitter` how much space to keep clear.
 - `GameOverUI.cs` — end panel with winner/draw text, Restart, Menu buttons.
-- `BackToMenu.cs` — in-game "back" button → MainMenu scene.
+- `BackToMenu.cs` — Menu button on `BottomHud.prefab` → MainMenu scene; asks for confirmation (`LeaveDialog`) once a line has been drawn.
 - `ScorePopupUI.cs` / `ScorePopup.cs` — "+N" number spawned at the closed shape's center (`GameManager.ShapeWorldCenter`, projected to the overlay canvas); one same-frame popup per move (two faces fold into one +total). Drawn as a white coin: `ScorePopup.prefab` children Shadow / Coin / Rim (Images, sprites in `Assets/Sprites/ScorePopup/`) + Text; the root is resized to fit the digits, the rim takes the player color.
 - `Config/ScorePopupConfig.cs` — ScriptableObject (`Resources/ScorePopupConfig.asset`) holding the popup's pivot/offset, speed, durations, rise distance, start/end scale, easing curves and coin look (padding, min diameter, face/rim/text/shadow colors). Its inspector (`Editor/ScorePopupConfigEditor.cs`) has a Play-Mode "Play test popup" button.
 - `IconPickerDialog.cs` — reusable modal grid of selectable icons.
 - `PlayerIcons.cs` — static icon registry; loads `Resources/Icons`, persists choices, generates a fallback circle.
 
 **Scenes:** `Assets/Scenes/MainMenu.unity`, `Game.unity`.
-**Prefabs:** `Assets/Prefabs/` — `Point.prefab` (SpriteRenderer + Circle Collider 2D + `PointClick`), `Line.prefab` (LineRenderer), `IconCell.prefab` (icon-picker cell).
+**Prefabs:** `Assets/Prefabs/` — `Point.prefab` (SpriteRenderer + Circle Collider 2D + `PointClick`), `Line.prefab` (LineRenderer), `IconCell.prefab` (icon-picker cell), `BottomHud.prefab` (in-game panel + leave dialog).
 
 ## 3. Core Mechanics
 
@@ -144,7 +144,7 @@ none are legal, `EndGame` shows `GameOverUI` with the winner (or draw).
 The dots are world-space; the UI is a separate Screen-Space Overlay canvas. So the lever for
 "fit the whole grid" is the **camera's orthographic size + position**. `Fit` computes the world
 units-per-pixel needed to fit `GridBounds` (plus `worldPadding`) inside the safe area minus
-reserved pixel margins (top 200 for score/turn, bottom 150 for the Menu button, sides 40),
+reserved margins (bottom = `BottomHud.ReservedPixels`, top 60 px, sides 40 px),
 clamps to `minOrthographicSize` (5), and centers the grid in the available rectangle. Re-runs on
 resolution/orientation/safe-area change (`LateUpdate`). Warns (doesn't fail) if on-screen dot
 spacing drops below `minDotSpacingPixels` (44).
@@ -164,14 +164,14 @@ spacing drops below `minDotSpacingPixels` (44).
 - **Board size limited to 3–10** (slider min/max in `MainMenu.unity`, whole numbers). Large boards can make dots hard to tap — `CameraFitter` warns but still shows the whole grid (pan/zoom is a TODO).
 - **`GameManager.debugEndGame` defaults to `false`** (shipping). It gates the verbose `[EndGameCheck]`/`[Face]`/`[Diag]` diagnostics; when on, logging is kept to O(1) per-move summaries (never O(all pairs)) so it can't flood the console on a 10×10 board. `InputController.debugInput` (also default `false`) independently gates the `[Swipe:*]` input logs. `[Reject:*]` rejection logs are always on (they fire only on an actual rejected move).
 - **Board queries are cached, never scanned per move.** `GameManager` caches the dot array + a `(gridX,gridY)` lookup, an O(1) coord-keyed edge set (`EdgeExists`), and an incident-edge adjacency map (face tracing). `AnyLegalMoveRemains` re-validates a cached known-legal move first (fast-path), else scans each dot against only its 8 grid neighbours (O(points)) and stops at the first legal move. Don't reintroduce `FindObjectsByType` in the move/drag hot paths.
-- **TurnUI score labels are hardcoded "Red:"/"Green:"** even though player colors are inspector-configurable — update `TurnUI.Update` if colors change.
+- **Player colors come only from `GameManager`** (`player1Color`/`player2Color`, set in `Game.unity`); lines, fills, HUD, glow and popups all follow them. Keep them readable on the light paper.
 
 ## 5. Conventions
 
 - **Language:** all comments, `Debug.Log`, and UI text are **English**. Translate any legacy strings when you touch them.
 - **Input:** new Input System only (`Mouse.current`, `Touchscreen.current`). Never `UnityEngine.Input`.
 - **Fields:** `[SerializeField] private` + `public` properties where access is needed (see `BoardGenerator.GridBounds`, `GameManager` delegating props).
-- **Sorting orders** (low→high): notebook paper **−20** → turn tint **−10** → claimed fills **−1** → lines **0** → preview line **5** → dots **10**. Dots always render above lines.
+- **Sorting orders** (low→high): notebook paper **−20** → claimed fills **−1** → lines **0** → preview line **5** → dots **10**. Dots always render above lines.
 - **Runtime-instantiated UI** should be a prefab under `Assets/Prefabs/`, not built procedurally.
 - **New scripts** go in `Assets/Scripts/` (subfoldered by concern: `Shapes/`, `Players/`, `Save/`).
 - **Editor steps:** when a change needs Unity Editor actions (new GameObjects, inspector wiring, anchors), output them as a **numbered checklist at the end** of the response, separate from code.
@@ -184,7 +184,7 @@ spacing drops below `minDotSpacingPixels` (44).
 - **Change grid limits/default:** edit the Width/Height slider `m_MinValue`/`m_MaxValue`/`m_Value` in `MainMenu.unity` (and the defaults in `GameSettings`).
 - **Swap the save backend:** implement `ISaveSystem` and assign `SaveSystem.Current` at startup (e.g. cloud save). No call-site changes needed.
 - **Tune drag feel:** `InputController` inspector fields — `dragThresholdPixels`, `snapAngleDegrees` (aim tolerance for snapping to a neighbor; keep < 44° since neighbors are 45° apart), `startDeadZoneFraction`.
-- **Adjust screen fit:** `CameraFitter` margins/limits (`topMarginPixels`, `bottomMarginPixels`, `sideMarginPixels`, `minOrthographicSize`, `worldPadding`).
+- **Adjust screen fit:** `CameraFitter` margins/limits (`topMarginPixels`, `sideMarginPixels`, `minOrthographicSize`, `worldPadding`); bottom space via `BottomHud` `contentHeight`/`boardGap`.
 - **Not yet implemented:** **sound** (only Unity's default `AudioListener` exists — no SFX/music system) and **animations** (only the point scale-up highlight in `PointClick.SetHighlighted`). Add an audio manager script + prefab if needed.
 
 ### The face-closure idea (the one non-obvious algorithm)

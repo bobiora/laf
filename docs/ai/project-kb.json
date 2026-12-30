@@ -112,12 +112,12 @@
       "invariants": ["No-op in Editor / non-Android.", "Needs android.permission.VIBRATE."]
     },
     {
-      "id": "TurnUI",
+      "id": "BottomHud",
       "type": "class",
-      "path": "Assets/Scripts/TurnUI.cs",
-      "role": "In-game score + turn indicator + player icons; updates only on change.",
+      "path": "Assets/Scripts/BottomHud.cs",
+      "role": "Bottom in-game panel: names, scores, Menu button, turn glow; reserves board space for CameraFitter.",
       "keyMethods": ["Update", "Start"],
-      "invariants": ["Score labels hardcode 'Red:'/'Green:'."]
+      "invariants": ["Player colors come from GameManager.GetPlayerColor."]
     },
     {
       "id": "GameOverUI",
@@ -313,7 +313,7 @@
     { "path": "Assets/Scripts/ShapeRecognizer.cs", "summary": "Classify a face boundary.", "symbols": ["ShapeRecognizer", "ShapeType", "Recognize", "SimplifyPolygon"] },
     { "path": "Assets/Scripts/GameSettings.cs", "summary": "Static board dimensions.", "symbols": ["GameSettings", "BoardWidth", "BoardHeight"] },
     { "path": "Assets/Scripts/HapticFeedback.cs", "summary": "Android vibration feedback.", "symbols": ["HapticFeedback", "VibrateLineConnected", "VibrateShapeCreated"] },
-    { "path": "Assets/Scripts/TurnUI.cs", "summary": "In-game score/turn/icons.", "symbols": ["TurnUI"] },
+    { "path": "Assets/Scripts/BottomHud.cs", "summary": "Bottom in-game panel: names, scores, turn glow; reserves board space.", "symbols": ["BottomHud", "ReservedPixels", "ApplySafeArea"] },
     { "path": "Assets/Scripts/GameOverUI.cs", "summary": "End panel.", "symbols": ["GameOverUI", "Show"] },
     { "path": "Assets/Scripts/BackToMenu.cs", "summary": "Back button to MainMenu.", "symbols": ["BackToMenu", "GoToMenu"] },
     { "path": "Assets/Scripts/MainMenu.cs", "summary": "Menu sliders/panel/icons/start.", "symbols": ["MainMenu", "OnStartGameClicked"] },
@@ -339,7 +339,7 @@
     "Dedup faces by vertex set instead of normalized sequence.",
     "Call FindObjectsByType in the move/drag/per-frame hot paths.",
     "Delete debugEndGame / debugInput flags; keep them but default false.",
-    "Assume TurnUI labels follow player colors; they hardcode 'Red:'/'Green:'.",
+    "Hardcode player colors in UI; read them from GameManager.GetPlayerColor.",
     "Assume pan/zoom exists; CameraFitter only fits the whole grid.",
     "Make PointClick read input or hit-test itself."
   ],

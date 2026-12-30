@@ -45,7 +45,7 @@ public class BoardGenerator : MonoBehaviour
         if (fitter != null) fitter.Fit();
 
         // Auto-attach the squared-notebook paper background to the main camera (mirrors how
-        // CameraFitter and TurnBackground are auto-added — zero required inspector wiring).
+        // CameraFitter is auto-added — zero required inspector wiring).
         // It draws pale ruled cells locked to the dot grid and sits behind everything else.
         NotebookBackground notebook = FindFirstObjectByType<NotebookBackground>();
         if (notebook == null)

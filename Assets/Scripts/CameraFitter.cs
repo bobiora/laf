@@ -2,7 +2,7 @@ using UnityEngine;
 
 // Fits the orthographic Main Camera so the ENTIRE dot grid is visible and reachable on
 // screen for any board size (Width x Height) and any resolution / aspect ratio, while
-// reserving pixel margins at the top (score + turn labels) and bottom (Menu button) so the
+// reserving space at the bottom for the BottomHud panel (names, scores, Menu button) so the
 // grid never renders underneath the persistent UI.
 //
 // Why the camera (and not the UI): the dots are world-space objects rendered by this
@@ -10,8 +10,8 @@ using UnityEngine;
 // Screen Space - Overlay Canvas drawn on top. So the lever for "make the whole grid fit"
 // is the camera's orthographic size and position.
 //
-// Margins are expressed in SCREEN PIXELS because the in-game Canvas is Constant-Pixel-Size,
-// so its elements occupy a fixed pixel band regardless of resolution. Those pixel margins
+// The bottom reservation is read from BottomHud (its canvas scales with the resolution), the
+// other margins are plain SCREEN PIXELS. All of them
 // are converted to world units through the orthographic scale, which keeps the reservation
 // correct on every aspect ratio and safe area (notches).
 //
@@ -26,9 +26,9 @@ public class CameraFitter : MonoBehaviour
     [SerializeField] private BoardGenerator board;
 
     [Header("Reserved UI margins (screen pixels)")]
-    [Tooltip("Space kept clear at the TOP for the score and turn labels.")]
-    [SerializeField] private float topMarginPixels = 200f;
-    [Tooltip("Space kept clear at the BOTTOM for the Menu button.")]
+    [Tooltip("Space kept clear at the TOP (no UI there, just breathing room).")]
+    [SerializeField] private float topMarginPixels = 60f;
+    [Tooltip("Fallback bottom margin, used only when the scene has no BottomHud.")]
     [SerializeField] private float bottomMarginPixels = 150f;
     [Tooltip("Space kept clear at EACH side so edge dots aren't flush to the screen border.")]
     [SerializeField] private float sideMarginPixels = 40f;
@@ -46,6 +46,7 @@ public class CameraFitter : MonoBehaviour
     [SerializeField] private float minDotSpacingPixels = 44f;
 
     private Camera cam;
+    private BottomHud hud;
 
     // Last framed screen state, so LateUpdate only re-fits when something actually changed.
     private int lastWidth = -1;
@@ -88,20 +89,27 @@ public class CameraFitter : MonoBehaviour
         lastWidth = Screen.width;
         lastHeight = Screen.height;
         lastSafeArea = Screen.safeArea;
+        FitTo(Screen.width, Screen.height, Screen.safeArea);
+    }
 
+    // Frames the grid for an explicit screen size and safe area.
+    public void FitTo(float screenW, float screenH, Rect safe)
+    {
         // Grid extent in world units (point centers), padded so edge dots aren't flush.
         Bounds b = board.GridBounds;
         float gridW = b.size.x + 2f * worldPadding;
         float gridH = b.size.y + 2f * worldPadding;
 
-        float screenW = Mathf.Max(1f, Screen.width);
-        float screenH = Mathf.Max(1f, Screen.height);
+        screenW = Mathf.Max(1f, screenW);
+        screenH = Mathf.Max(1f, screenH);
+
+        if (hud == null) hud = FindFirstObjectByType<BottomHud>();
+        float bottomMargin = hud != null ? hud.ReservedPixels : bottomMarginPixels;
 
         // Available pixel rectangle = safe area minus the reserved UI margins.
-        Rect safe = Screen.safeArea;
         float xMin = safe.xMin + sideMarginPixels;
         float xMax = safe.xMax - sideMarginPixels;
-        float yMin = safe.yMin + bottomMarginPixels;
+        float yMin = safe.yMin + bottomMargin;
         float yMax = safe.yMax - topMarginPixels;
 
         float availW = Mathf.Max(1f, xMax - xMin);
@@ -133,7 +141,7 @@ public class CameraFitter : MonoBehaviour
         transform.position = new Vector3(camX, camY, transform.position.z);
 
         Debug.Log($"[CameraFitter] Fit grid {b.size.x:0.#}x{b.size.y:0.#} world @ screen " +
-                  $"{Screen.width}x{Screen.height} (safe {safe.width:0}x{safe.height:0}) -> " +
+                  $"{screenW:0}x{screenH:0} (safe {safe.width:0}x{safe.height:0}) -> " +
                   $"orthoSize={ortho:0.##}, cam=({camX:0.##},{camY:0.##})");
 
         WarnIfDotsTooSmall(k);
