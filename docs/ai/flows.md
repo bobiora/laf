@@ -45,7 +45,7 @@ Functions in `GameManager.cs` / `InputController.cs` unless noted.
 ## e) Scene boot
 
 1. **MainMenu scene** (build 0): `MainMenu.Start` wires sliders/labels + icon buttons; `PlayerIcons.EnsureLoaded`.
-2. User adjusts width/height sliders (3–10). `OnStartGameClicked` → `GameSettings.BoardWidth/Height = slider values` → `SceneManager.LoadScene("Game")`.
+2. User adjusts width/height sliders (3–7). `OnStartGameClicked` → `GameSettings.BoardWidth/Height = slider values` → `SceneManager.LoadScene("Game")`.
 3. **Game scene** (build 1): `GameManager.Awake` sets `Instance`, builds `HumanPlayer`s, adds `InputController` + `HapticFeedback`. `GameManager.Start` → `EnsurePreviewLine`.
 4. `BoardGenerator.Start`: reads `GameSettings`, `GenerateGrid` (dots spaced `spacing` 1.2, tagged gridX/gridY, sprite sorting order 10, sets `GridBounds`), then finds/adds `CameraFitter` and calls `Fit()`.
 5. `CameraFitter.Fit` sizes/positions the orthographic camera to frame `GridBounds` inside safe area minus reserved margins; re-runs on screen change (`LateUpdate`).

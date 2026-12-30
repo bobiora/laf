@@ -18,8 +18,8 @@ Scenes are loaded **by name**, so both must be in Build Settings' scene list.
 
 - `BottomHud` — names, scores, Menu button, turn glow; own canvas scaled to 1080×1920 (Expand).
 - `GameOverUI` — winner/draw panel; `Show(winner, color, score, draw)`; Restart reloads active scene, Menu loads MainMenu. `GameManager.gameOverUI` **must be assigned** in the inspector.
-- `MainMenu` — width/height sliders (3–10), settings panel, icon-picker buttons, Start.
-- `IconPickerDialog` — modal grid built from `Assets/Prefabs/IconCell.prefab`; icons from `PlayerIcons.AvailableIcons`.
+- `MainMenu` — one screen: pictures and name fields for both players, width/height sliders (3–7), Play, Quit. Canvas scales from 1080×1920 (Expand).
+- `IconPickerDialog` — modal grid built from `Assets/Prefabs/IconCell.prefab`; icons from `PlayerIcons.AvailableIcons`. The script must be on an always-active object: on the panel itself the first open closes immediately.
 - `BackToMenu` — `RequestMenu()` opens the leave dialog mid-match, otherwise loads MainMenu.
 
 ## Prefabs
@@ -43,8 +43,8 @@ Dots always render above lines.
 
 ## Icons
 
-- Icons load from `Assets/Resources/Icons/` (must be under a `Resources` folder). Each Sprite PNG becomes a selectable icon. If none exist, `PlayerIcons.GetFallbackSprite()` generates a white circle at runtime.
-- Choices persist via `SaveSystem.Current` (PlayerPrefs) keys `player1_icon`/`player2_icon`.
+- Icons load from `Assets/Resources/Icons/` (must be under a `Resources` folder). Each Sprite PNG becomes a selectable icon (import with Sprite Mode = **Single**, otherwise slices show up as separate icons). If none exist, `PlayerIcons.GetFallbackSprite()` generates a white circle at runtime.
+- Choices persist via `SaveSystem.Current` (PlayerPrefs) keys `player1_icon`/`player2_icon`. Names use `player1_name`/`player2_name` (`PlayerNames`).
 
 ## Android / build
 

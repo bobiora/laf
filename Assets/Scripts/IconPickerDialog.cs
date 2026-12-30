@@ -9,7 +9,9 @@ using UnityEngine.UI;
 // (GridLayoutGroup), invokes a callback with the chosen icon index, then closes.
 //
 // Inspector:
-//   panel         — root GameObject of the dialog (enabled/disabled).
+//   panel         — root GameObject of the dialog (enabled/disabled). Keep this script on an
+//                   object that is always active, NOT on the panel: Awake hides the panel, so
+//                   on the panel itself the first Open() would close right away.
 //   gridContainer — Transform with GridLayoutGroup where cells are spawned.
 //   cellPrefab    — cell prefab: UI Button with a child Image (see setup notes).
 //   closeButton   — (optional) close/cancel button.

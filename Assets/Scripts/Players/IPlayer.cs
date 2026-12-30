@@ -8,6 +8,6 @@ public interface IPlayer
     int Id { get; }                    // 1 or 2
     Color Color { get; }
     Sprite Icon { get; }               // may be null if none selected
-    string DisplayName { get; }        // "Player 1" / "Player 2" for now
+    string DisplayName { get; }        // typed name, or "Player 1" / "Player 2"
     bool IsHuman { get; }              // true for current human players; false will be AI later
 }

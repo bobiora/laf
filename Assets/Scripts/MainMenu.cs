@@ -5,11 +5,14 @@ using TMPro;
 
 public class MainMenu : MonoBehaviour
 {
-    public GameObject settingsPanel;
     public Slider widthSlider;
     public Slider heightSlider;
     public TMP_Text widthLabel;
     public TMP_Text heightLabel;
+
+    [Header("Player names")]
+    public TMP_InputField player1NameInput; // empty = default "Player 1"
+    public TMP_InputField player2NameInput; // empty = default "Player 2"
 
     [Header("Player icons")]
     public Button player1IconButton;   // button with player 1 icon slot
@@ -18,9 +21,12 @@ public class MainMenu : MonoBehaviour
 
     void Start()
     {
-        // Listen to slider changes to update labels.
-        widthSlider.onValueChanged.AddListener(v => widthLabel.text = $"Width: {(int)v}");
-        heightSlider.onValueChanged.AddListener(v => heightLabel.text = $"Height: {(int)v}");
+        // Keep the last used board size when returning from a match.
+        BindSlider(widthSlider, widthLabel, GameSettings.BoardWidth);
+        BindSlider(heightSlider, heightLabel, GameSettings.BoardHeight);
+
+        BindName(player1NameInput, 1);
+        BindName(player2NameInput, 2);
 
         // Load icons and saved player selection.
         PlayerIcons.EnsureLoaded();
@@ -31,6 +37,28 @@ public class MainMenu : MonoBehaviour
             player2IconButton.onClick.AddListener(OnPlayer2IconClicked);
 
         RefreshIconSlots();
+    }
+
+    static void BindSlider(Slider slider, TMP_Text label, int value)
+    {
+        slider.onValueChanged.AddListener(v => label.text = ((int)v).ToString());
+        slider.value = value;
+        label.text = ((int)slider.value).ToString();
+    }
+
+    static void BindName(TMP_InputField input, int id)
+    {
+        input.characterLimit = PlayerNames.MaxLength;
+        input.SetTextWithoutNotify(PlayerNames.GetCustom(id));
+        input.onEndEdit.AddListener(_ => SaveName(input, id));
+    }
+
+    // Saves the name and shows it back the way it was stored (trimmed, unsupported
+    // characters removed). Empty text reveals the "Player N" placeholder.
+    static void SaveName(TMP_InputField input, int id)
+    {
+        PlayerNames.Set(id, input.text);
+        input.SetTextWithoutNotify(PlayerNames.GetCustom(id));
     }
 
     // Updates sprites on both slot buttons from the current selection.
@@ -80,18 +108,12 @@ public class MainMenu : MonoBehaviour
         });
     }
 
-    public void OnPlayClicked()
-    {
-        settingsPanel.SetActive(true);
-    }
-
-    public void OnCancelClicked()
-    {
-        settingsPanel.SetActive(false);
-    }
-
     public void OnStartGameClicked()
     {
+        // Play can be pressed while a name field is still being edited.
+        SaveName(player1NameInput, 1);
+        SaveName(player2NameInput, 2);
+
         GameSettings.BoardWidth = (int)widthSlider.value;
         GameSettings.BoardHeight = (int)heightSlider.value;
         SceneManager.LoadScene("Game");

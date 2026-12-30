@@ -22,7 +22,7 @@ public class HumanPlayer : IPlayer
         }
     }
 
-    public string DisplayName => $"Player {Id}";
+    public string DisplayName => PlayerNames.Get(Id);
 
     public bool IsHuman => true;
 }

@@ -22,7 +22,7 @@ One precise meaning per term. Aliases noted. No fuzzy synonyms.
 | **currentTarget** | (`InputController`) the sticky pending neighbor a drag will commit on release; overwritten as the finger re-aims, cleared when the finger returns to the start dot. |
 | **originPoint** | (`InputController`) the dot the current press/drag started from; the committed line always starts here. |
 | **GridBounds** | World-space bounding box of dot centers (`BoardGenerator.GridBounds`); read by `CameraFitter` to frame the board. |
-| **GameSettings** | Static `BoardWidth`/`BoardHeight` (3–10, default 4×4) carried from menu into the Game scene. `Assets/Scripts/GameSettings.cs`. |
+| **GameSettings** | Static `BoardWidth`/`BoardHeight` (3–7, default 4×4) carried from menu into the Game scene. `Assets/Scripts/GameSettings.cs`. |
 | **claimedRegions** | `GameManager` list of all `ClaimedRegion`s so far; sampled by `IsInsideAnyClaimedArea`. |
 | **closedShapes** | `GameManager` list of already-scored faces (normalized), so a cell is never scored twice. |
 | **EdgeKey** | Normalized `(int,int,int,int)` grid-coord key for an undirected edge; backs the O(1) `edgeSet`. |

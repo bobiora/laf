@@ -61,8 +61,8 @@
 
 | Field | Type | Default | Range |
 |-------|------|---------|-------|
-| `BoardWidth` | `static int` | 4 | 3–10 (slider bounds in `MainMenu.unity`) |
-| `BoardHeight` | `static int` | 4 | 3–10 |
+| `BoardWidth` | `static int` | 4 | 3–7 (slider bounds in `MainMenu.unity`) |
+| `BoardHeight` | `static int` | 4 | 3–7 |
 
 ## `IPlayer` / players (`Assets/Scripts/Players/`)
 

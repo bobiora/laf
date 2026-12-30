@@ -48,6 +48,7 @@ All scripts live in `Assets/Scripts/`. Two singletons/statics matter most:
 **Players**
 - `Players/IPlayer.cs` — `Id`, `Color`, `Icon`, `DisplayName`, `IsHuman`.
 - `Players/HumanPlayer.cs` — the only implementation today; pulls its icon live from `PlayerIcons`.
+- `Players/PlayerNames.cs` — typed player names (max 12 chars, saved via `SaveSystem`); empty = "Player 1" / "Player 2". Surfaced through `IPlayer.DisplayName`.
 
 **Save**
 - `Save/ISaveSystem.cs` — key/value persistence interface.
@@ -55,13 +56,13 @@ All scripts live in `Assets/Scripts/`. Two singletons/statics matter most:
 - `Save/SaveSystem.cs` — static facade: `SaveSystem.Current` (swap to change backend).
 
 **UI / Menu**
-- `MainMenu.cs` — Width/Height sliders, settings panel, icon-picker wiring, "Start" → loads Game.
+- `MainMenu.cs` — single-screen menu: player pictures and name fields, Width/Height sliders, "Play" → loads Game. Its scene object also holds `IconPickerDialog`.
 - `BottomHud.cs` — bottom in-game panel (root of `Prefabs/BottomHud.prefab`, own scaled canvas, sorting order −1): player 1 left, Menu center, player 2 right. Active side is bright with a glow above it (slides on turn change, one pulse per move, "breathes" after 6 s idle); the other side is dimmed. `ReservedPixels` tells `CameraFitter` how much space to keep clear.
 - `GameOverUI.cs` — end panel with winner/draw text, Restart, Menu buttons.
 - `BackToMenu.cs` — Menu button on `BottomHud.prefab` → MainMenu scene; asks for confirmation (`LeaveDialog`) once a line has been drawn.
 - `ScorePopupUI.cs` / `ScorePopup.cs` — "+N" number spawned at the closed shape's center (`GameManager.ShapeWorldCenter`, projected to the overlay canvas); one same-frame popup per move (two faces fold into one +total). Drawn as a white coin: `ScorePopup.prefab` children Shadow / Coin / Rim (Images, sprites in `Assets/Sprites/ScorePopup/`) + Text; the root is resized to fit the digits, the rim takes the player color.
 - `Config/ScorePopupConfig.cs` — ScriptableObject (`Resources/ScorePopupConfig.asset`) holding the popup's pivot/offset, speed, durations, rise distance, start/end scale, easing curves and coin look (padding, min diameter, face/rim/text/shadow colors). Its inspector (`Editor/ScorePopupConfigEditor.cs`) has a Play-Mode "Play test popup" button.
-- `IconPickerDialog.cs` — reusable modal grid of selectable icons.
+- `IconPickerDialog.cs` — reusable modal grid of selectable icons. Must sit on an always-active object, not on the panel it hides.
 - `PlayerIcons.cs` — static icon registry; loads `Resources/Icons`, persists choices, generates a fallback circle.
 
 **Scenes:** `Assets/Scenes/MainMenu.unity`, `Game.unity`.
@@ -72,7 +73,7 @@ All scripts live in `Assets/Scripts/`. Two singletons/statics matter most:
 ### Grid generation & sizing
 `BoardGenerator.GenerateGrid` lays out a `width × height` grid of `Point` prefabs centered on
 its transform, `spacing` (1.2 world units) apart, tagging each with integer `gridX/gridY`.
-Width/Height come from `GameSettings` (set by the menu sliders, **3–10, default 4×4**).
+Width/Height come from `GameSettings` (set by the menu sliders, **3–7, default 4×4**).
 `GridBounds` is published for the camera fitter.
 
 ### Line drawing (`InputController`)
@@ -161,7 +162,7 @@ spacing drops below `minDotSpacingPixels` (44).
 - **Commit only on release; cancel only mid-drag.** No auto-commit while the finger is down; returning to the start point cancels the pending target but keeps the drag alive.
 - **One click processed per frame** (`lastClickFrame` guard) — several `PointClick`s could otherwise dispatch the same physical click.
 - **Zero manual wiring for input/camera:** `GameManager` auto-adds `InputController`; `BoardGenerator` auto-adds `CameraFitter`. Don't rely on them being in the scene.
-- **Board size limited to 3–10** (slider min/max in `MainMenu.unity`, whole numbers). Large boards can make dots hard to tap — `CameraFitter` warns but still shows the whole grid (pan/zoom is a TODO).
+- **Board size limited to 3–7** (slider min/max in `MainMenu.unity`, whole numbers). Large boards can make dots hard to tap — `CameraFitter` warns but still shows the whole grid (pan/zoom is a TODO).
 - **`GameManager.debugEndGame` defaults to `false`** (shipping). It gates the verbose `[EndGameCheck]`/`[Face]`/`[Diag]` diagnostics; when on, logging is kept to O(1) per-move summaries (never O(all pairs)) so it can't flood the console on a 10×10 board. `InputController.debugInput` (also default `false`) independently gates the `[Swipe:*]` input logs. `[Reject:*]` rejection logs are always on (they fire only on an actual rejected move).
 - **Board queries are cached, never scanned per move.** `GameManager` caches the dot array + a `(gridX,gridY)` lookup, an O(1) coord-keyed edge set (`EdgeExists`), and an incident-edge adjacency map (face tracing). `AnyLegalMoveRemains` re-validates a cached known-legal move first (fast-path), else scans each dot against only its 8 grid neighbours (O(points)) and stops at the first legal move. Don't reintroduce `FindObjectsByType` in the move/drag hot paths.
 - **Player colors come only from `GameManager`** (`player1Color`/`player2Color`, set in `Game.unity`); lines, fills, HUD, glow and popups all follow them. Keep them readable on the light paper.

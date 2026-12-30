@@ -99,7 +99,7 @@
       "path": "Assets/Scripts/GameSettings.cs",
       "role": "Static board dimensions carried menu -> game.",
       "owns": ["BoardWidth", "BoardHeight"],
-      "invariants": ["Range 3-10, default 4x4."]
+      "invariants": ["Range 3-7, default 4x4."]
     },
     {
       "id": "HapticFeedback",
@@ -137,8 +137,8 @@
       "id": "MainMenu",
       "type": "class",
       "path": "Assets/Scripts/MainMenu.cs",
-      "role": "Width/Height sliders, settings panel, icon-picker wiring, Start -> loads Game.",
-      "keyMethods": ["OnStartGameClicked", "OnPlayClicked", "OnCancelClicked", "OnQuitClicked", "RefreshIconSlots"]
+      "role": "One-screen menu: player pictures and names, board size sliders, Play -> loads Game.",
+      "keyMethods": ["OnStartGameClicked", "OnQuitClicked", "RefreshIconSlots"]
     },
     {
       "id": "IconPickerDialog",

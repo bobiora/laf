@@ -61,7 +61,7 @@ BottomHud / GameOverUI / BackToMenu / MainMenu / IconPickerDialog ── UI; rea
 | `BottomHud.cs` | bottom panel: names, scores, turn glow; reserves board space |
 | `GameOverUI.cs` | end panel: winner/draw text, Restart, Menu |
 | `BackToMenu.cs` | in-game Menu button → MainMenu, with confirmation |
-| `MainMenu.cs` | width/height sliders, settings panel, icon-picker wiring, Start → Game |
+| `MainMenu.cs` | one-screen menu: pictures, names, board size, Play → Game |
 | `IconPickerDialog.cs` | reusable modal grid of selectable icons |
 | `PlayerIcons.cs` | static icon registry: loads Resources/Icons, persists choices, fallback circle |
 | `Shapes/IShapeDefinition.cs` | interface: Name, Points, Matches(boundary) |

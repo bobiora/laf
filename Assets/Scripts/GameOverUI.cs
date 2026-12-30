@@ -42,7 +42,7 @@ public class GameOverUI : MonoBehaviour
             }
             else
             {
-                resultText.text = $"Player {winnerPlayer} wins! {winnerScore} points";
+                resultText.text = $"{GameManager.Instance.GetPlayerName(winnerPlayer)} wins! {winnerScore} points";
                 resultText.color = winnerColor;
             }
         }
@@ -57,7 +57,7 @@ public class GameOverUI : MonoBehaviour
             else
             {
                 secondPlaceText.gameObject.SetActive(true);
-                secondPlaceText.text = $"Player {loserPlayer} - {loserScore} points";
+                secondPlaceText.text = $"{GameManager.Instance.GetPlayerName(loserPlayer)} - {loserScore} points";
                 secondPlaceText.color = loserColor;
             }
         }

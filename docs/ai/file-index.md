@@ -16,9 +16,10 @@ Main navigation table for agents. Paths relative to repo root.
 | `BottomHud.cs` | Bottom in-game panel: names, scores, turn glow, inactive-side dimming | `Update`, `ApplySafeArea`, `ReservedPixels` | Root of `BottomHud.prefab` in Game scene | Rewrite TMP every frame; hardcode player colors |
 | `GameOverUI.cs` | End panel: winner/draw text, Restart, Menu | `Show`, `OnMenuClicked`, `OnRestartClicked` | `GameManager.EndGame` | — |
 | `BackToMenu.cs` | In-game Menu button → MainMenu, confirms mid-match | `RequestMenu`, `CancelMenu`, `GoToMenu` | Button onClick in `BottomHud.prefab` | — |
-| `MainMenu.cs` | Width/Height sliders, settings panel, icon picker, Start | `OnStartGameClicked`, `OnPlay/Cancel/QuitClicked`, `RefreshIconSlots` | MainMenu scene | Load Game scene without writing GameSettings |
+| `MainMenu.cs` | One-screen menu: pictures, names, board size, Play | `OnStartGameClicked`, `OnQuitClicked`, `SaveName`, `RefreshIconSlots` | MainMenu scene | Load Game scene without writing GameSettings |
 | `IconPickerDialog.cs` | Reusable modal grid of selectable icons | `Open`, `Close`, `BuildGrid`, `SpawnCell` | `MainMenu` | Build UI procedurally without the cell prefab |
 | `PlayerIcons.cs` | Static icon registry: load Resources/Icons, persist choices, fallback circle | `EnsureLoaded`, `GetPlayer1Icon/2Icon`, `SetPlayer1Icon/2Icon`, `GetFallbackSprite` | `MainMenu`, `HumanPlayer`, `IconPickerDialog` | Assume icons exist (fallback circle covers empty Resources/Icons) |
+| `PlayerNames.cs` | Typed player names with defaults, sanitizing and persistence | `Get`, `GetCustom`, `Set`, `Default` | `MainMenu`, `HumanPlayer` | Show raw input without `Set`/`Get` |
 | `Shapes/IShapeDefinition.cs` | Shape-type interface | `Name`, `Points`, `Matches(boundary)` | `ShapeRecognizer` | — |
 | `Shapes/SquareShape.cs` | Square (3 pts) | `Matches` | `ShapeRecognizer.definitions` | Register after Parallelogram |
 | `Shapes/ParallelogramShape.cs` | Parallelogram (4 pts) | `Matches` | `ShapeRecognizer.definitions` | Register before Square |
