@@ -17,6 +17,7 @@ Scenes are loaded **by name**, so both must be in Build Settings' scene list.
 ### UI scripts
 
 - `BottomHud` — names, scores, Menu button, turn glow; own canvas scaled to 1080×1920 (Expand).
+- `FirstPlayerToss` — coin toss before every match (not in the tutorial); calls `GameManager.SetFirstPlayer`, then the coin flies to that player's side of `BottomHud`.
 - `GameOverUI` — winner/draw card (`GameOver.prefab`) with `FireworksUI`; `Show(player1, score1, player2, score2)`; Play again reloads active scene, Menu loads MainMenu. `GameManager.gameOverUI` **must be assigned** in the inspector.
 - `MainMenu` — one screen: pictures and name fields for both players, width/height sliders (3–7), Play, Quit. Canvas scales from 1080×1920 (Expand).
 - `IconPickerDialog` — modal grid built from `Assets/Prefabs/IconCell.prefab`; icons from `PlayerIcons.AvailableIcons`. The script must be on an always-active object: on the panel itself the first open closes immediately.

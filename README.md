@@ -57,6 +57,7 @@ Assets/
 │   ├── BoardGenerator.cs  # Dot grid generation
 │   ├── MainMenu.cs        # Main menu UI
 │   ├── TurnUI.cs          # Turn and score display
+│   ├── FirstPlayerToss.cs # Coin toss: who goes first
 │   ├── GameOverUI.cs      # Game over screen
 │   ├── FireworksUI.cs     # Fireworks on the game over screen
 │   ├── PointClick.cs      # Dot click handling

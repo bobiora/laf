@@ -42,6 +42,18 @@ public class GameManager : MonoBehaviour
     // Per-player UI data; id is 1 or 2.
     public string GetPlayerName(int id) => players[id - 1].DisplayName;
     public Color GetPlayerColor(int id) => players[id - 1].Color;
+    public Sprite GetPlayerIcon(int id) => players[id - 1].Icon;
+
+    // Who makes the first move (id is 1 or 2). Set by FirstPlayerToss before the match starts;
+    // ignored once a line has been drawn.
+    public void SetFirstPlayer(int id)
+    {
+        if (MoveCount > 0 || isGameOver) return;
+        currentPlayerIndex = id - 1;
+    }
+
+    // True until the coin toss has decided who starts; the HUD shows no active player meanwhile.
+    public bool IsFirstPlayerPending { get; set; }
 
     // ---- Hooks for the tutorial and the rule hints ----
     public enum RejectReason { NotAdjacent, EdgeExists, Crossing, InClaimed, NotAllowed }

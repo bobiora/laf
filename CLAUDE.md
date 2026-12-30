@@ -58,6 +58,7 @@ All scripts live in `Assets/Scripts/`. Two singletons/statics matter most:
 **UI / Menu**
 - `MainMenu.cs` — single-screen menu: player pictures and name fields, Width/Height sliders, "Play" → loads Game. Its scene object also holds `IconPickerDialog`.
 - `BottomHud.cs` — bottom in-game panel (root of `Prefabs/BottomHud.prefab`, own scaled canvas, sorting order −1): player 1 left, Menu and "?" center, player 2 right. Active side is bright with a glow above it (slides on turn change, one pulse per move, "breathes" after 6 s idle); the other side is dimmed. `ReservedPixels` tells `CameraFitter` how much space to keep clear.
+- `FirstPlayerToss.cs` — coin toss before every match (root of `Prefabs/FirstPlayerToss.prefab`, sorting order 10, off in the tutorial): picks the first player at random via `GameManager.SetFirstPlayer`; its full-screen backdrop blocks the board until the coin has flown to the HUD. A tap skips ahead. While it runs, `IsFirstPlayerPending` keeps the HUD neutral.
 - `GameOverUI.cs` — end screen (root of `Prefabs/GameOver.prefab`, own scaled canvas, sorting order 10): card with the winner's picture (both on a draw), results, "Play again" / "Menu". Buttons work only after the pop-in.
 - `FireworksUI.cs` — fireworks behind that card; a single-mesh UI graphic, because a ParticleSystem is not visible on an overlay canvas. Bursts avoid the card.
 - `BackToMenu.cs` — Menu button on `BottomHud.prefab` → MainMenu scene; asks for confirmation (`LeaveDialog`) once a line has been drawn.
@@ -76,7 +77,7 @@ All scripts live in `Assets/Scripts/`. Two singletons/statics matter most:
 **Font:** Orbitron (`Assets/Fonts/Orbitron/`, OFL), also the TMP default. ASCII only, falls back to LiberationSans (Cyrillic names). In the SDF asset the digit 0 is mapped to the "O" glyph, because Orbitron's slashed zero looks like an icon; redo this if the asset is regenerated.
 
 **Scenes:** `Assets/Scenes/MainMenu.unity`, `Game.unity`.
-**Prefabs:** `Assets/Prefabs/` — `Point.prefab` (SpriteRenderer + Circle Collider 2D + `PointClick`), `Line.prefab` (LineRenderer), `IconCell.prefab` (icon-picker cell), `BottomHud.prefab` (in-game panel + leave dialog), `GameOver.prefab`, `TutorialUI.prefab`, `RuleHints.prefab`, `RulesDialog.prefab`.
+**Prefabs:** `Assets/Prefabs/` — `Point.prefab` (SpriteRenderer + Circle Collider 2D + `PointClick`), `Line.prefab` (LineRenderer), `IconCell.prefab` (icon-picker cell), `BottomHud.prefab` (in-game panel + leave dialog), `GameOver.prefab`, `FirstPlayerToss.prefab`, `TutorialUI.prefab`, `RuleHints.prefab`, `RulesDialog.prefab`.
 
 ## 3. Core Mechanics
 
@@ -149,6 +150,7 @@ The UI calls the acute triangle "Big triangle" and the right one "Small triangle
 | Unknown | 1 | fallback; but faces classified Unknown are **not** filled/scored (see above) |
 
 ### Turns, scoring, end-game
+The first player of each match is random (`FirstPlayerToss`); the tutorial always starts with player 1.
 Points go to the current player (`scores[]`, exposed as `player1Score`/`player2Score`).
 `SwitchPlayer` toggles `currentPlayerIndex` **only if no shape was closed** — closing a shape
 means the same player goes again. After every commit, `AnyLegalMoveRemains` scans all pairs; if

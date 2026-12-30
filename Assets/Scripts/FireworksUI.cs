@@ -70,6 +70,13 @@ public class FireworksUI : MaskableGraphic
         launched = 0;
     }
 
+    // One burst at a world position, without starting a show.
+    public void BurstAt(Vector3 worldPosition, Color c)
+    {
+        Burst(rectTransform.InverseTransformPoint(worldPosition), c);
+        SetVerticesDirty();
+    }
+
     void Update()
     {
         if (showLeft <= 0f && rockets.Count == 0 && sparks.Count == 0) return;

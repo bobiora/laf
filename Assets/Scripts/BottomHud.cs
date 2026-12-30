@@ -63,6 +63,9 @@ public class BottomHud : MonoBehaviour
     // Screen pixels above the bottom of the safe area that the board must stay out of.
     public float ReservedPixels => (contentHeight + boardGap) * Canvas.scaleFactor;
 
+    // Center of a player's score on the overlay (screen pixels); id is 1 or 2.
+    public Vector3 ScorePosition(int id) => (id == 1 ? score1 : score2).transform.position;
+
     private Canvas Canvas
     {
         get
@@ -110,6 +113,10 @@ public class BottomHud : MonoBehaviour
             lastMoveCount = gm.MoveCount;
             sinceMove = 0f; // restarts the pulse and the idle timer
         }
+        else if (gm.IsFirstPlayerPending)
+        {
+            sinceMove = 0f; // the chosen player gets a pulse as soon as the toss ends
+        }
         else
         {
             sinceMove += Time.deltaTime;
@@ -124,8 +131,9 @@ public class BottomHud : MonoBehaviour
     {
         float t = Mathf.SmoothStep(0f, 1f, side);
 
-        side1.alpha = Mathf.Lerp(1f, inactiveAlpha, t);
-        side2.alpha = Mathf.Lerp(inactiveAlpha, 1f, t);
+        bool pending = gm.IsFirstPlayerPending;
+        side1.alpha = pending ? inactiveAlpha : Mathf.Lerp(1f, inactiveAlpha, t);
+        side2.alpha = pending ? inactiveAlpha : Mathf.Lerp(inactiveAlpha, 1f, t);
 
         // Slide by moving the half-width anchors, so it works at any screen width.
         glowRoot.anchorMin = new Vector2(t * 0.5f, glowRoot.anchorMin.y);
@@ -141,7 +149,7 @@ public class BottomHud : MonoBehaviour
             // Starts at 0 and only brightens, so the reminder fades in without a jump.
             alpha += breathAlpha * 0.5f *
                      (1f - Mathf.Cos(2f * Mathf.PI * (sinceMove - idleSeconds) / breathSeconds));
-        glowGroup.alpha = gm.isGameOver ? 0f : Mathf.Clamp01(alpha);
+        glowGroup.alpha = gm.isGameOver || pending ? 0f : Mathf.Clamp01(alpha);
     }
 
     // The paper runs to the physical screen edge; the content stays above the gesture bar and

@@ -59,6 +59,7 @@ BottomHud / GameOverUI / BackToMenu / MainMenu / IconPickerDialog ── UI; rea
 | `GameSettings.cs` | static BoardWidth/BoardHeight (menu → Game scene) |
 | `HapticFeedback.cs` | Android vibration (line buzz / shape buzz); singleton, auto-added |
 | `BottomHud.cs` | bottom panel: names, scores, turn glow; reserves board space |
+| `FirstPlayerToss.cs` | coin toss before a match, random first player |
 | `GameOverUI.cs` | end screen (`GameOver.prefab`): winner/draw card, Play again, Menu; `FireworksUI.cs` draws the fireworks behind it |
 | `BackToMenu.cs` | in-game Menu button → MainMenu, with confirmation |
 | `MainMenu.cs` | one-screen menu: pictures, names, board size, Play → Game |
