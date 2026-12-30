@@ -48,6 +48,13 @@ public class ShapeScoringConfig : ScriptableObject
         ShapeRecognizer.ShapeType.Parallelogram
     };
 
+    // Points from the Resources asset (or defaults), for screens without a GameManager.
+    public static int PointsFor(ShapeRecognizer.ShapeType type)
+    {
+        var config = Resources.Load<ShapeScoringConfig>("ShapeScoringConfig");
+        return config != null ? config.GetPoints(type) : DefaultPoints(type);
+    }
+
     // Points awarded for a shape type: the asset entry if present, else the built-in default.
     public int GetPoints(ShapeRecognizer.ShapeType type)
     {

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -40,6 +41,18 @@ public class GameManager : MonoBehaviour
     // Per-player UI data; id is 1 or 2.
     public string GetPlayerName(int id) => players[id - 1].DisplayName;
     public Color GetPlayerColor(int id) => players[id - 1].Color;
+
+    // ---- Hooks for the tutorial and the rule hints ----
+    public enum RejectReason { NotAdjacent, EdgeExists, Crossing, InClaimed, NotAllowed }
+
+    // A line was drawn; true if it closed at least one scoring shape.
+    public event Action<bool> LineCommitted;
+    public event Action<RejectReason> MoveRejected;
+    // A line closed a region that is not a scoring shape (trapezoid, too large, ...).
+    public event Action UnscoredShapeClosed;
+
+    // Optional extra restriction on top of the rules (the tutorial allows one move per step).
+    public Func<PointClick, PointClick, bool> MoveFilter;
 
     public GameOverUI gameOverUI;
     public bool isGameOver = false;
@@ -155,7 +168,7 @@ public class GameManager : MonoBehaviour
     }
 
     // The dot at (x,y), or null if off-grid.
-    PointClick PointAt(int x, int y)
+    public PointClick PointAt(int x, int y)
     {
         EnsureBoardCached();
         return gridLookup.TryGetValue((x, y), out var p) ? p : null;
@@ -344,6 +357,30 @@ public class GameManager : MonoBehaviour
         return true;
     }
 
+    // Legal by the rules AND accepted by the current MoveFilter. Input uses this one.
+    public bool CanPlay(PointClick a, PointClick b)
+    {
+        return IsLegalMove(a, b) && (MoveFilter == null || MoveFilter(a, b));
+    }
+
+    // Draws a ready-made line without scoring it or passing the turn (tutorial setup).
+    public void SeedLine(PointClick a, PointClick b, Color color)
+    {
+        if (!IsLegalMove(a, b)) return;
+        DrawLine(a, b, color);
+        edges.Add((a, b));
+        RegisterEdge(a, b);
+    }
+
+    RejectReason GetRejectReason(PointClick a, PointClick b)
+    {
+        if (!AreAdjacent(a, b)) return RejectReason.NotAdjacent;
+        if (EdgeExists(a, b)) return RejectReason.EdgeExists;
+        if (WouldCrossExistingEdge(a, b)) return RejectReason.Crossing;
+        if (IsInsideAnyClaimedArea(a, b)) return RejectReason.InClaimed;
+        return RejectReason.NotAllowed;
+    }
+
     // Logs the specific rejection reason, preserving the original [Reject:*] prefixes.
     // Called only when IsLegalMove returned false.
     void LogRejection(PointClick a, PointClick b)
@@ -366,9 +403,12 @@ public class GameManager : MonoBehaviour
     {
         if (isGameOver) return false;
 
-        if (!IsLegalMove(a, b))
+        if (a == null || b == null || a == b) return false;
+
+        if (!CanPlay(a, b))
         {
             LogRejection(a, b);
+            MoveRejected?.Invoke(GetRejectReason(a, b));
             if (debugEndGame) DumpMoveDiagnostics(a, b); // focused, only on an actual reject
             return false;
         }
@@ -442,7 +482,7 @@ public class GameManager : MonoBehaviour
     // validated via IsLegalMove/TryCommitLine.
     void CommitLine(PointClick a, PointClick b)
     {
-        DrawLine(a, b);
+        DrawLine(a, b, GetCurrentColor());
         edges.Add((a, b));
         RegisterEdge(a, b);
 
@@ -532,6 +572,9 @@ public class GameManager : MonoBehaviour
         // If the player closed at least one shape — same player moves again.
         if (!gotShape)
             SwitchPlayer();
+
+        LineCommitted?.Invoke(gotShape);
+        if (!gotShape && awarded.Count > 0) UnscoredShapeClosed?.Invoke();
 
         if (debugEndGame) DiagnoseBoard();
 
@@ -783,7 +826,7 @@ public class GameManager : MonoBehaviour
             gameOverUI.Show(0, Color.white, scores[0], 0, Color.white, scores[1], true);
     }
 
-    void DrawLine(PointClick a, PointClick b)
+    void DrawLine(PointClick a, PointClick b, Color c)
     {
         GameObject lineObj = Instantiate(linePrefab);
         LineRenderer lr = lineObj.GetComponent<LineRenderer>();
@@ -793,7 +836,6 @@ public class GameManager : MonoBehaviour
         // Points (sortingOrder = 10) must render above lines.
         lr.sortingOrder = 0;
 
-        Color c = GetCurrentColor();
         lr.startColor = c;
         lr.endColor = c;
 

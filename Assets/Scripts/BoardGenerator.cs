@@ -23,8 +23,8 @@ public class BoardGenerator : MonoBehaviour
     void Start()
     {
         // Read settings from the main menu (when starting from there)
-        width = GameSettings.BoardWidth;
-        height = GameSettings.BoardHeight;
+        width = GameSettings.IsTutorial ? GameSettings.TutorialBoardSize : GameSettings.BoardWidth;
+        height = GameSettings.IsTutorial ? GameSettings.TutorialBoardSize : GameSettings.BoardHeight;
         GenerateGrid();
 
         // Frame the freshly generated grid immediately (avoids a one-frame flash before

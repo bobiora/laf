@@ -12,7 +12,8 @@ public class BackToMenu : MonoBehaviour
     public void RequestMenu()
     {
         GameManager gm = GameManager.Instance;
-        bool matchInProgress = gm != null && gm.MoveCount > 0 && !gm.isGameOver;
+        bool matchInProgress = gm != null && gm.MoveCount > 0 && !gm.isGameOver
+                               && !GameSettings.IsTutorial;
 
         if (matchInProgress && confirmDialog != null) confirmDialog.SetActive(true);
         else GoToMenu();

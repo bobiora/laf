@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 using TMPro;
 
 public class MainMenu : MonoBehaviour
@@ -24,6 +23,10 @@ public class MainMenu : MonoBehaviour
         // Keep the last used board size when returning from a match.
         BindSlider(widthSlider, widthLabel, GameSettings.BoardWidth);
         BindSlider(heightSlider, heightLabel, GameSettings.BoardHeight);
+
+        widthSlider.onValueChanged.AddListener(v => GameSettings.BoardWidth = (int)v);
+        heightSlider.onValueChanged.AddListener(v => GameSettings.BoardHeight = (int)v);
+        GameSettings.IsTutorial = false; // left the tutorial through the Menu button
 
         BindName(player1NameInput, 1);
         BindName(player2NameInput, 2);
@@ -116,7 +119,10 @@ public class MainMenu : MonoBehaviour
 
         GameSettings.BoardWidth = (int)widthSlider.value;
         GameSettings.BoardHeight = (int)heightSlider.value;
-        SceneManager.LoadScene("Game");
+
+        // The very first Play goes through the tutorial, which then starts the match.
+        if (TutorialProgress.IsCompleted) TutorialProgress.StartMatch();
+        else TutorialProgress.StartTutorial(replay: false);
     }
 
     public void OnQuitClicked()

@@ -56,6 +56,9 @@ public class InputController : MonoBehaviour
 
     private SwipeState state = SwipeState.Idle;
 
+    // True while a press or drag that started on a dot is in progress.
+    public bool IsDrawing => state != SwipeState.Idle;
+
     // The point the current press/drag session started from. The committed line always
     // runs from here. (Named "start point" in the design; kept as originPoint in code.)
     private PointClick originPoint;
@@ -250,7 +253,7 @@ public class InputController : MonoBehaviour
             float aim = Vector2.Dot(dir, pd / pl);
             if (aim < minDot) continue; // finger not aimed at this neighbor
 
-            if (gm.IsLegalMove(originPoint, pt))
+            if (gm.CanPlay(originPoint, pt))
             {
                 if (aim > bestDot) { bestDot = aim; snapTarget = pt; }
             }
@@ -316,6 +319,11 @@ public class InputController : MonoBehaviour
         // Cancel: still nothing (released on empty space or back on the start point).
         if (target == null || target == origin)
         {
+            // Aimed at a neighbor the rules forbid: report it, so the player learns why
+            // nothing was drawn (the drag itself never snaps onto an illegal target).
+            PointClick blocked = ResolveBlockedTarget(origin, releaseScreenPos);
+            if (blocked != null) gm.TryCommitLine(origin, blocked);
+
             if (debugInput)
                 Debug.Log($"[Swipe:Cancel] released with no target from ({origin.gridX},{origin.gridY})");
             return;
@@ -338,7 +346,27 @@ public class InputController : MonoBehaviour
     {
         PointClick hovered = gm.GetPointAtScreenPos(releaseScreenPos);
         if (hovered == null || hovered == origin) return null;
-        return gm.IsLegalMove(origin, hovered) ? hovered : null;
+        return gm.CanPlay(origin, hovered) ? hovered : null;
+    }
+
+    // The neighbor the finger was clearly dragged toward (at least halfway, best aim within
+    // snapAngleDegrees) if that move can't be played; otherwise null.
+    PointClick ResolveBlockedTarget(PointClick origin, Vector2 releaseScreenPos)
+    {
+        Vector2 originPos = origin.transform.position;
+        Vector2 offset = (Vector2)gm.ScreenToWorld(releaseScreenPos) - originPos;
+
+        PointClick best = null;
+        float bestAngle = snapAngleDegrees;
+        foreach (PointClick pt in gm.GetAdjacentPoints(origin))
+        {
+            Vector2 toPoint = (Vector2)pt.transform.position - originPos;
+            float angle = Vector2.Angle(offset, toPoint);
+            if (angle > bestAngle || offset.magnitude < toPoint.magnitude * 0.5f) continue;
+            bestAngle = angle;
+            best = pt;
+        }
+        return best != null && !gm.CanPlay(origin, best) ? best : null;
     }
 
     // Moves the approach glow to 'target' (or clears it when null).

@@ -57,7 +57,7 @@ All scripts live in `Assets/Scripts/`. Two singletons/statics matter most:
 
 **UI / Menu**
 - `MainMenu.cs` — single-screen menu: player pictures and name fields, Width/Height sliders, "Play" → loads Game. Its scene object also holds `IconPickerDialog`.
-- `BottomHud.cs` — bottom in-game panel (root of `Prefabs/BottomHud.prefab`, own scaled canvas, sorting order −1): player 1 left, Menu center, player 2 right. Active side is bright with a glow above it (slides on turn change, one pulse per move, "breathes" after 6 s idle); the other side is dimmed. `ReservedPixels` tells `CameraFitter` how much space to keep clear.
+- `BottomHud.cs` — bottom in-game panel (root of `Prefabs/BottomHud.prefab`, own scaled canvas, sorting order −1): player 1 left, Menu and "?" center, player 2 right. Active side is bright with a glow above it (slides on turn change, one pulse per move, "breathes" after 6 s idle); the other side is dimmed. `ReservedPixels` tells `CameraFitter` how much space to keep clear.
 - `GameOverUI.cs` — end panel with winner/draw text, Restart, Menu buttons.
 - `BackToMenu.cs` — Menu button on `BottomHud.prefab` → MainMenu scene; asks for confirmation (`LeaveDialog`) once a line has been drawn.
 - `ScorePopupUI.cs` / `ScorePopup.cs` — "+N" number spawned at the closed shape's center (`GameManager.ShapeWorldCenter`, projected to the overlay canvas); one same-frame popup per move (two faces fold into one +total). Drawn as a white coin: `ScorePopup.prefab` children Shadow / Coin / Rim (Images, sprites in `Assets/Sprites/ScorePopup/`) + Text; the root is resized to fit the digits, the rim takes the player color.
@@ -65,8 +65,17 @@ All scripts live in `Assets/Scripts/`. Two singletons/statics matter most:
 - `IconPickerDialog.cs` — reusable modal grid of selectable icons. Must sit on an always-active object, not on the panel it hides.
 - `PlayerIcons.cs` — static icon registry; loads `Resources/Icons`, persists choices, generates a fallback circle.
 
+**Tutorial & rules** (`Assets/Scripts/Tutorial/`)
+- `TutorialController.cs` — guided first game in the Game scene on a 3×3 board (`GameSettings.IsTutorial`): seeded lines, one allowed move per step (`GameManager.MoveFilter`), animated hand, finish card. Disables itself in a match.
+- `TutorialProgress.cs` — saved "completed"/"hint shown" flags; `StartTutorial` / `StartMatch` scene switches. The first Play runs the tutorial.
+- `RuleHints.cs` — one-time toasts when a rule first blocks a player or a closed shape gives no points.
+- `RulesDialog.cs` — "How to play" card opened by the "?" buttons (menu and `BottomHud`); points come from `ShapeScoringConfig`.
+- `SafeAreaFitter.cs` — keeps a stretched rect inside the safe area.
+
+**Font:** Orbitron (`Assets/Fonts/Orbitron/`, OFL), also the TMP default. ASCII only, falls back to LiberationSans (Cyrillic names). In the SDF asset the digit 0 is mapped to the "O" glyph, because Orbitron's slashed zero looks like an icon; redo this if the asset is regenerated.
+
 **Scenes:** `Assets/Scenes/MainMenu.unity`, `Game.unity`.
-**Prefabs:** `Assets/Prefabs/` — `Point.prefab` (SpriteRenderer + Circle Collider 2D + `PointClick`), `Line.prefab` (LineRenderer), `IconCell.prefab` (icon-picker cell), `BottomHud.prefab` (in-game panel + leave dialog).
+**Prefabs:** `Assets/Prefabs/` — `Point.prefab` (SpriteRenderer + Circle Collider 2D + `PointClick`), `Line.prefab` (LineRenderer), `IconCell.prefab` (icon-picker cell), `BottomHud.prefab` (in-game panel + leave dialog), `TutorialUI.prefab`, `RuleHints.prefab`, `RulesDialog.prefab`.
 
 ## 3. Core Mechanics
 
@@ -127,12 +136,15 @@ Boundary is ordered by angle and **`SimplifyPolygon`**'d (collinear intermediate
 triangle drawn through a midpoint is still a triangle) **before** matching. Definitions are
 tried in **priority order** — first `Matches` wins:
 
+Points below are the shipped values in `Resources/ShapeScoringConfig.asset` (code defaults apply only if it is missing).
+The UI calls the acute triangle "Big triangle" and the right one "Small triangle".
+
 | Shape | Points | Notes |
 |-------|:---:|-------|
-| Square | 3 | before Parallelogram (a square is also a parallelogram) |
-| Parallelogram | 4 | opposite sides equal & parallel |
-| Acute triangle | 2 | no right/obtuse angle — **also claims large isosceles-right** (equal legs > 1 cell) |
-| Right triangle | 1 | has a ~90° angle, excluding the large isosceles-right case |
+| Square | 10 | before Parallelogram (a square is also a parallelogram) |
+| Parallelogram | 20 | opposite sides equal & parallel |
+| Acute triangle | 15 | no right/obtuse angle — **also claims large isosceles-right** (equal legs > 1 cell) |
+| Right triangle | 5 | has a ~90° angle, excluding the large isosceles-right case |
 | Unknown | 1 | fallback; but faces classified Unknown are **not** filled/scored (see above) |
 
 ### Turns, scoring, end-game
@@ -180,7 +192,7 @@ spacing drops below `minDotSpacingPixels` (44).
 ## 6. How to Extend
 
 - **Add a shape type:** implement `IShapeDefinition` in `Shapes/`, add an enum value to `ShapeRecognizer.ShapeType` (+`GetPoints`/`GetName`), and register the class in `ShapeRecognizer.definitions` at the correct **priority position** (more specific before more general; `UnknownShape` stays last).
-- **Change scoring:** edit each shape's `Points` and `ShapeRecognizer.GetPoints` (keep them in sync).
+- **Change scoring:** edit `Resources/ShapeScoringConfig.asset`; the rules card and tutorial texts follow it.
 - **Add an AI opponent:** implement `IPlayer` (e.g. `AIPlayer`) and swap it into a slot in `GameManager.Awake` (`players[1] = new AIPlayer(...)`). Turn/score/color handling needs no other change; you'll add the move-generation hook. (Marked `// TODO: AIPlayer` in `GameManager`.)
 - **Change grid limits/default:** edit the Width/Height slider `m_MinValue`/`m_MaxValue`/`m_Value` in `MainMenu.unity` (and the defaults in `GameSettings`).
 - **Swap the save backend:** implement `ISaveSystem` and assign `SaveSystem.Current` at startup (e.g. cloud save). No call-site changes needed.
